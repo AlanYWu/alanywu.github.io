@@ -2,8 +2,15 @@
 import Layout from "../../layouts/Layout.astro";
 import P5Sketch from "../../components/P5Sketch.astro";
 import { getCollection } from "astro:content";
+import { projectGroups } from "../../data/projectGroups";
 
-const projects = (await getCollection("projects")).sort((a, b) => b.data.year - a.data.year);
+const projects = await getCollection("projects");
+const groups = projectGroups.map(group => ({
+  ...group,
+  entries: projects
+    .filter(p => p.data.group === group.id)
+    .sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title)),
+}));
 ---
 <Layout title="projects · alan wu" current="projects">
   <header class="pt-10">
@@ -17,20 +24,25 @@ const projects = (await getCollection("projects")).sort((a, b) => b.data.year - 
     <P5Sketch sketch="boids" height="320px" />
   </div>
 
-  <ul class="grid md:grid-cols-2 gap-x-10 gap-y-2 divide-y divide-[var(--color-rule)] md:divide-y-0">
-    {projects.map(p => (
-      <li class="md:border-b md:border-[var(--color-rule)]">
-        <a href={`/projects/${p.id}/`} class="group block py-5 wake">
-          <div class="flex items-baseline justify-between gap-4">
-            <h3 class="font-serif group-hover:text-[var(--color-life)] transition-colors">{p.data.title}</h3>
-            <span class="font-mono text-xs text-[var(--color-mute)]">{p.data.year}</span>
-          </div>
-          <p class="summary mt-2">{p.data.summary}</p>
-          <div class="mt-3 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-wider text-[var(--color-mute)]">
-            {p.data.tags.map(t => <span class="border border-[var(--color-rule)] px-2 py-0.5 rounded-full">{t}</span>)}
-          </div>
-        </a>
-      </li>
-    ))}
-  </ul>
+  {groups.map(group => (
+    <section class="py-6 border-t border-[var(--color-rule)] md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-x-12">
+      <a class="tile" href={`/projects/${group.id}/`}>
+        <h2 class="font-serif project-title">{group.title}</h2>
+        <p class="summary mt-2">{group.summary}</p>
+      </a>
+      <ul class="mt-2 md:mt-0">
+        {group.entries.map(p => (
+          <li>
+            <a class="tile" href={`/projects/${group.id}/#${p.id}`}>
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="font-serif">{p.data.title}</h3>
+                <span class="summary">{p.data.year}</span>
+              </div>
+              <p class="summary mt-1">{p.data.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </Layout>

@@ -23,6 +23,25 @@ Drop a Markdown/MDX file in the right folder; it auto-shows up.
 
 Each file needs frontmatter; see existing entries for the schema, or check `src/content.config.ts`.
 
+### Projects are grouped
+
+Projects that belong together share one page. Each project file names its group in frontmatter (`group: "brainwaves"`), and the groups themselves (title, one-line summary, order) are listed in `src/data/projectGroups.ts`. A group renders at `/projects/<group>/` with one section per project, reachable at `/projects/<group>/#<file-slug>`.
+
+Every project also keeps a short address, `/projects/<file-slug>/`, that forwards to its section. These are the `redirects` in `astro.config.mjs`, and they are what resumes link to, so add one for each new project and never remove one.
+
+### Pictures and clips
+
+Put the file in `src/assets/projects/<file-slug>/`, then in the project's `.mdx`:
+
+```mdx
+import Figure from "../../components/Figure.astro";
+import setup from "../../assets/projects/plant-volatiles/setup.jpg";
+
+<Figure src={setup} alt="What the picture shows">Caption text.</Figure>
+```
+
+For a clip, import the `.mp4` and a still `.jpg`, and pass them as `video` and `poster`. Only use my own figures, photos, and recordings.
+
 ## p5.js sketches
 
 Live in `src/sketches/`. Mounted via `<P5Sketch sketch="name" />`. They lazy-load, pause off-screen, and respect `prefers-reduced-motion`.

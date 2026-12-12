@@ -40,12 +40,14 @@ const featured = (await getCollection("projects"))
     <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-mute)] mb-8">featured</h2>
     <ul class="divide-y divide-[var(--color-rule)]">
       {featured.map(p => (
-        <li class="group">
-          <a href={`/projects/${p.data.group}/#${p.id}`} class="block pt-5 pb-2 wake flex items-baseline justify-between gap-6">
-            <h3 class="font-serif featured-title">{p.data.title}</h3>
-            <span class="font-mono text-xs text-[var(--color-mute)]">{p.data.year}</span>
+        <li>
+          <a href={`/projects/${p.data.group}/#${p.id}`} class="tile py-5">
+            <div class="flex items-baseline justify-between gap-6">
+              <h3 class="font-serif featured-title">{p.data.title}</h3>
+              <span class="font-mono text-xs text-[var(--color-mute)]">{p.data.year}</span>
+            </div>
+            <p class="summary mt-2 max-w-2xl">{p.data.summary}</p>
           </a>
-          <p class="summary pb-6 max-w-2xl">{p.data.summary}</p>
         </li>
       ))}
     </ul>

@@ -70,6 +70,29 @@
   }
 }
 
+/* A tile is a whole block that works as one link: a project row, a group heading, a featured
+   project. The padding belongs to the link, so there is no dead gap between tiles, and the
+   whole block tints on hover to show that all of it can be clicked. It sits in the components
+   layer so a spacing utility on the element can still adjust it. */
+@layer components {
+  .tile {
+    display: block;
+    margin-inline: -0.75rem;
+    padding: 0.875rem 0.75rem;
+    border-radius: 2px;
+    transition: background .25s ease;
+  }
+  .tile :is(h2, h3) { transition: color .25s ease; }
+  .tile:hover,
+  .tile:focus-visible {
+    background: color-mix(in srgb, var(--color-life) 9%, transparent);
+  }
+  .tile:hover :is(h2, h3),
+  .tile:focus-visible :is(h2, h3) {
+    color: var(--color-life);
+  }
+}
+
 /* Project pages: one page per group, one section per project. */
 h2.font-serif.project-title {
   font-size: 1.5rem;

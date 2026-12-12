@@ -25,19 +25,17 @@ const groups = projectGroups.map(group => ({
   </div>
 
   {groups.map(group => (
-    <section class="py-10 border-t border-[var(--color-rule)] md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-x-12">
-      <header>
-        <h2 class="font-serif project-title">
-          <a class="wake" href={`/projects/${group.id}/`}>{group.title}</a>
-        </h2>
+    <section class="py-6 border-t border-[var(--color-rule)] md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-x-12">
+      <a class="tile" href={`/projects/${group.id}/`}>
+        <h2 class="font-serif project-title">{group.title}</h2>
         <p class="summary mt-2">{group.summary}</p>
-      </header>
-      <ul class="mt-6 md:mt-0 space-y-6">
+      </a>
+      <ul class="mt-2 md:mt-0">
         {group.entries.map(p => (
           <li>
-            <a href={`/projects/${group.id}/#${p.id}`} class="group block wake">
+            <a class="tile" href={`/projects/${group.id}/#${p.id}`}>
               <div class="flex items-baseline justify-between gap-4">
-                <h3 class="font-serif group-hover:text-[var(--color-life)] transition-colors">{p.data.title}</h3>
+                <h3 class="font-serif">{p.data.title}</h3>
                 <span class="summary">{p.data.year}</span>
               </div>
               <p class="summary mt-1">{p.data.summary}</p>

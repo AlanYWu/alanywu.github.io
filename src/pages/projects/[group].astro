@@ -1,0 +1,55 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+import { projectGroups } from "../../data/projectGroups";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projectGroups.map(group => ({
+    params: { group: group.id },
+    props: {
+      group,
+      entries: projects
+        .filter(p => p.data.group === group.id)
+        .sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title)),
+    },
+  }));
+}
+
+const { group, entries } = Astro.props;
+const sections = await Promise.all(
+  entries.map(async entry => ({ entry, Content: (await render(entry)).Content })),
+);
+---
+<Layout title={`${group.title} · alan wu`} description={group.summary} current="projects">
+  <header class="pt-10 max-w-3xl">
+    <p class="summary"><a class="grow-line wake" href="/projects/">← All projects</a></p>
+    <h1 class="mt-3 font-serif">{group.title}</h1>
+    <p class="summary mt-3">{group.summary}</p>
+  </header>
+
+  {entries.length > 1 && (
+    <nav class="mt-8 flex flex-wrap gap-x-7 gap-y-2" aria-label="Projects on this page">
+      {entries.map(entry => <a class="grow-line wake" href={`#${entry.id}`}>{entry.data.title}</a>)}
+    </nav>
+  )}
+
+  {sections.map(({ entry, Content }) => (
+    <section id={entry.id} class="project mt-14 pt-10 border-t border-[var(--color-rule)] lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-12">
+      <header class="lg:sticky lg:top-8 lg:self-start">
+        <h2 class="font-serif project-title">{entry.data.title}</h2>
+        <p class="summary mt-2">{entry.data.year}</p>
+        <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 lg:flex-col">
+          {entry.data.demo && <li><a class="grow-line wake" href={entry.data.demo}>Live demo ↗</a></li>}
+          {entry.data.repo && <li><a class="grow-line wake" href={entry.data.repo}>Code ↗</a></li>}
+          {entry.data.paper && <li><a class="grow-line wake" href={entry.data.paper}>Paper ↗</a></li>}
+        </ul>
+      </header>
+
+      <div class="writeup mt-6 lg:mt-0">
+        <p class="summary">{entry.data.summary}</p>
+        <Content />
+      </div>
+    </section>
+  ))}
+</Layout>

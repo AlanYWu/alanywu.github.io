@@ -1,0 +1,44 @@
+---
+// A picture or a looping clip inside a project write-up, with its caption as the slot.
+//
+//   import Figure from "../../components/Figure.astro";
+//   import setup from "../../assets/projects/plant-volatiles/setup.jpg";
+//   <Figure src={setup} alt="What the picture shows">Caption, with [links](https://…) if needed.</Figure>
+//
+//   import clip from "../../assets/projects/cuxr-eeg/vr-navigation.mp4";
+//   import still from "../../assets/projects/cuxr-eeg/vr-navigation.jpg";
+//   <Figure video={clip} poster={still} alt="What the clip shows">Caption.</Figure>
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src?: ImageMetadata;
+  video?: string;
+  poster?: ImageMetadata;
+  alt: string;
+}
+const { src, video, poster, alt } = Astro.props;
+---
+<figure class="figure">
+  {video && (
+    <video src={video} poster={poster?.src} width={poster?.width} height={poster?.height}
+      autoplay loop muted playsinline preload="metadata" aria-label={alt}></video>
+  )}
+  {src && (
+    <a href={src.src} aria-label={`Open full size: ${alt}`}>
+      <Image src={src} alt={alt} widths={[480, 720, 1080, src.width]} sizes="(min-width: 64rem) 41rem, 100vw" />
+    </a>
+  )}
+  {Astro.slots.has("default") && <figcaption><slot /></figcaption>}
+</figure>
+
+<script>
+  // Clips play like GIFs. Anyone who asked their system for less motion gets a paused clip with controls.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll<HTMLVideoElement>(".figure video").forEach((clip) => {
+      clip.removeAttribute("autoplay");
+      clip.pause();
+      clip.controls = true;
+    });
+  }
+</script>

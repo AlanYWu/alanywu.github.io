@@ -8,8 +8,10 @@ const projects = defineCollection({
     summary: z.string(),
     year: z.number(),
     tags: z.array(z.string()).default([]),
+    group: z.enum(["brainwaves", "language-ai", "plant-signals"]),
     repo: z.string().url().optional(),
     demo: z.string().url().optional(),
+    paper: z.string().url().optional(),
     featured: z.boolean().default(false),
   }),
 });

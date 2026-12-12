@@ -2,8 +2,15 @@
 title: "Cornell XR: EEG ↔ XR"
 summary: "Project lead on EEG-driven interfaces for hands-free interaction inside immersive XR environments."
 year: 2025
+group: "brainwaves"
 tags: ["bci", "xr", "accessibility", "team-project"]
+repo: "https://github.com/CUXR/BCI-VR-Navigation"
 ---
+import Figure from "../../components/Figure.astro";
+import feedback from "../../assets/projects/cuxr-eeg/model-feedback.mp4";
+import feedbackStill from "../../assets/projects/cuxr-eeg/model-feedback.jpg";
+import navigation from "../../assets/projects/cuxr-eeg/vr-navigation.mp4";
+import navigationStill from "../../assets/projects/cuxr-eeg/vr-navigation.jpg";
 
 Project lead on the EEG / XR team at Cornell XR (CUXR). We're building the
 plumbing that lets a small EEG signal drive interaction inside an immersive
@@ -11,3 +18,27 @@ environment, so that someone who can't move a controller can still author
 inside it.
 
 Cross-team work across hardware, software, and design subteams.
+
+### BCI-VR Navigation
+
+A Muse 2 headband with four dry electrodes stands in for the controller.
+Imagined left or right movement turns the view inside a Quest scene.
+
+<Figure video={feedback} poster={feedbackStill} alt="Screen recording of the real-time feedback app: raw EEG traces, band-power bars, and the decoded state switching between idle, right, and blink.">
+Live decoding on the desktop: raw EEG, band powers, and the classifier's call. [Full video on YouTube](https://www.youtube.com/watch?v=xWrw_kHVDX8).
+</Figure>
+
+<Figure video={navigation} poster={navigationStill} alt="Screen recording of a Quest headset view moving through an indoor scene, then the terminal logging each decoded command.">
+Moving through a Quest scene from the decoded signal, with each prediction logged in the terminal. [Full video on YouTube](https://www.youtube.com/watch?v=tk2hOVV74W4).
+</Figure>
+
+The signal goes from the Muse over Bluetooth into BrainFlow, through band-pass
+filters, into two classifiers, and out over a WebSocket to Unity on the headset.
+
+Offline results on four subjects:
+
+- Blink detection: 88.7% (LDA on half-second windows)
+- Left versus right motor imagery: about 61%, still close to chance. That is the part we are working on now.
+
+The [repository](https://github.com/CUXR/BCI-VR-Navigation) has the code, the
+recording protocol, and standalone builds for Mac, Windows, and Quest.

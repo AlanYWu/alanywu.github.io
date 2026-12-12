@@ -2,16 +2,29 @@
 title: "Continuous Ambulatory Epilepsy Prediction"
 summary: "Wearable EEG + feature engineering pipeline that hit 100% accuracy on the Bonn dataset and runs in ambulatory settings."
 year: 2023
+group: "brainwaves"
 tags: ["eeg", "wearable", "signal-processing", "healthcare"]
-demo: "https://doi.org/10.54254/2753-8818/32/20240806"
+paper: "https://doi.org/10.54254/2753-8818/32/20240806"
 ---
+import Figure from "../../components/Figure.astro";
+import system from "../../assets/projects/epilepsy-prediction/system.png";
+import results from "../../assets/projects/epilepsy-prediction/results.png";
 
 Selected for the Tencent-funded *Aspiring Researcher in Science Project*
 (~6% acceptance). The work paired aggressive feature engineering on public
 seizure datasets with a portable EEG recording device, so the prediction
 pipeline could leave the lab and run on a person walking around.
 
+<Figure src={system} alt="Four panels: a flowchart from electrodes through a conversion board and amplifier board, over Wi-Fi, to software that filters, classifies, and returns results; a render of the conversion board; a photo of the amplifier board; and electrodes placed on a forehead.">
+The recording chain: forehead electrodes, a board that adapts their 3.5 mm leads, an RHD2132 amplifier board, then Wi-Fi to the computer that filters and classifies.
+</Figure>
+
 - 100% accuracy on the Bonn dataset after iterative feature design
 - Portable hardware to support seizure warning in ambulatory use
 
-Published article: [doi.org/10.54254/2753-8818/32/20240806](https://doi.org/10.54254/2753-8818/32/20240806).
+<Figure src={results} alt="Three panels: box plots of six features for seizure and non-seizure recordings, feature importance scores from a random forest, and confusion matrices for ten classifiers.">
+Six features separate seizure from non-seizure recordings. AdaBoost and a decision tree classify the Bonn test set without an error.
+</Figure>
+
+Both figures are from the published article, written with Gaolin Liu (CC BY 4.0):
+[doi.org/10.54254/2753-8818/32/20240806](https://doi.org/10.54254/2753-8818/32/20240806).

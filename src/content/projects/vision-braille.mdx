@@ -2,20 +2,39 @@
 title: "Vision-Braille"
 summary: "Multimodal OCR + LLM pipeline that translates written Chinese braille back into readable Chinese, dropping tone-confusion from 90% to under 5%."
 year: 2024
+group: "language-ai"
 tags: ["multimodal", "ocr", "llm", "accessibility", "chinese-braille"]
-demo: "https://arxiv.org/abs/2407.06048"
+demo: "https://visionbraille.org"
+paper: "https://arxiv.org/abs/2407.06048"
 featured: true
 ---
+import Figure from "../../components/Figure.astro";
+import pipeline from "../../assets/projects/vision-braille/pipeline.png";
+import curriculum from "../../assets/projects/vision-braille/curriculum.png";
+import webDemo from "../../assets/projects/vision-braille/website-demo.jpg";
 
 A multimodal OCR + LLM pipeline that takes scanned Chinese braille and produces
 readable, tone-correct Chinese, so visually impaired students can produce text
 their sighted teachers can grade.
 
+<Figure src={pipeline} alt="Diagram of the pipeline: a photo of braille goes through braille OCR, then a translation model, and comes out as Chinese text. A side panel shows that the toneless syllable yi can stand for more than 100 characters.">
+The pipeline, and why it is hard: one toneless syllable such as "yi" can stand for more than 100 characters. Figure from the paper.
+</Figure>
+
 The hard part is tone. Standard Chinese braille drops tone marks for speed,
 which makes traditional rule-based decoding ambiguous about 90% of the time.
 A learned context model brings that confusion rate to under 5%.
 
-Recognized as a **Spotlight Project** at the NeurIPS High School Project Track
-(top 20 of 335 submissions). Mentored independent research at Peking University.
+<Figure src={curriculum} alt="Four training stages: sentences with full tone marks, passages with full tone marks, passages with tone marks reduced from 100% to 10%, and passages at 10% tone.">
+The model learns in four stages, from fully tone-marked sentences to passages that keep only 10% of their tone marks. Figure from the paper.
+</Figure>
+
+<Figure src={webDemo} alt="Screenshot of the Vision-Braille web app: a photographed braille sheet, the recognized braille cells, and the Chinese translation.">
+The deployed tool at [visionbraille.org](https://visionbraille.org): photograph a braille sheet and get Chinese text back.
+</Figure>
+
+First-author paper in the **EMNLP 2026 main conference**. Recognized as a
+**Spotlight Project** at the NeurIPS High School Project Track (top 20 of 335
+submissions). Mentored independent research at Peking University.
 
 Preprint: [arXiv:2407.06048](https://arxiv.org/abs/2407.06048).

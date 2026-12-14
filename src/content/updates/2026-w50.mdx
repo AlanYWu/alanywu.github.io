@@ -1,0 +1,14 @@
+---
+week: "2026-W50"
+date: 2026-12-13
+title: "TODO: pick a title"
+mood: "TODO"
+---
+
+- Teachers with a stack of braille answer sheets can now upload a PDF at /scan and get the reading back by email, as braille, pinyin, and Chinese line by line. The OCR and reading run on my X280, and every job is now kept in an archive, as the upload form says.
+- Most of the week went into making the site hold up under strangers. Slow OCR calls had been freezing every page, so requests now overlap, and I tightened the limits so a made-up header or a new address can't get around them. That became v4.4 and v4.5.
+- I checked the tool and landing pages against **WCAG 2.1 AA** with axe-core and by keyboard, then fixed what turned up: low-contrast focus rings, alt text that repeated the captions, and English labels on the Chinese page. Those fixes are in v4.6, which isn't released yet.
+- The translation model on the home server has been down since 17 November. I spent a stretch making the failure visible, so a wake that dies now reports within seconds instead of after four minutes, and visitors see the reason in their own language.
+- On this site, projects are grouped into Brainwaves, Language AI, and Plant signals, with figures from the work itself. Each project is now one clickable tile, and the old project links still forward to their new sections.
+
+{/* TODO (Alan): add a "Next week:" bullet and any reflections you want. */}
